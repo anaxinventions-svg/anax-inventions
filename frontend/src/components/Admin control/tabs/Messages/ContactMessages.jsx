@@ -99,18 +99,18 @@ const ContactMessages = () => {
       return;
     }
     
-    const subject = encodeURIComponent(`Re: Your Inquiry - Anax Inventions`);
+    const subject = encodeURIComponent(`Re: Your Inquiry - Agency Bridge`);
     const body = encodeURIComponent(
 `Hello ${name},
 
-Thank you for reaching out to Anax Inventions.
+Thank you for reaching out to Agency Bridge.
 
 ${message ? `Regarding your message: "${message.substring(0, 100)}"` : ''}
 
 We will get back to you shortly.
 
 Best Regards,
-Anax Inventions Team
+Agency Bridge Team
 🌐 www.anaxinventions.com
 📧 anaxinventions@gmail.com
 📱 +92 311 6735509`
@@ -223,7 +223,7 @@ Anax Inventions Team
         <html>
         <head>
           <meta charset="UTF-8">
-          <title>Anax Inventions - Contact Messages Report</title>
+          <title>Agency Bridge - Contact Messages Report</title>
           <style>
             * {
               margin: 0;
@@ -331,7 +331,7 @@ Anax Inventions Team
         <body>
           <div class="header">
             <div class="logo">ANAX</div>
-            <h1>ANAX INVENTIONS</h1>
+            <h1>Agency Bridge</h1>
             <h2>Contact Messages Report</h2>
             <p>Generated on: ${currentDate}</p>
           </div>
@@ -381,7 +381,7 @@ Anax Inventions Team
           </table>
           
           <div class="footer">
-            <p>Anax Inventions - www.anaxinventions.com | anaxinventions@gmail.com | +92 311 6735509</p>
+            <p>Agency Bridge - www.anaxinventions.com | anaxinventions@gmail.com | +92 311 6735509</p>
             <p>This is a system generated report | Generated on ${currentDate}</p>
           </div>
         </body>

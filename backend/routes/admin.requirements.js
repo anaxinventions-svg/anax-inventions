@@ -379,7 +379,7 @@ router.put('/:id', protect, admin, async (req, res) => {
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Status Update - Anax Inventions</title>
+            <title>Status Update - Agency Bridge</title>
             <style>
               body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; padding: 30px; }
               .container { max-width: 550px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
@@ -394,7 +394,7 @@ router.put('/:id', protect, admin, async (req, res) => {
           <body>
             <div class="container">
               <div class="header">
-                <h2>ANAX INVENTIONS</h2>
+                <h2>Agency Bridge</h2>
                 <p style="color: rgba(255,255,255,0.7); margin: 5px 0 0;">Status Update</p>
               </div>
               <div class="body">
@@ -409,7 +409,7 @@ router.put('/:id', protect, admin, async (req, res) => {
                 <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}/client-dashboard" class="btn">View Dashboard</a>
               </div>
               <div class="footer">
-                <p>Anax Inventions — Transforming Ideas into Digital Reality</p>
+                <p>Agency Bridge — Transforming Ideas into Digital Reality</p>
               </div>
             </div>
           </body>
@@ -496,7 +496,7 @@ router.post('/:id/proposal', protect, admin, async (req, res) => {
       <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Proposal from Anax Inventions</title>
+        <title>Proposal from Agency Bridge</title>
         <style>
           * { margin: 0; padding: 0; box-sizing: border-box; }
           body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; padding: 30px; }
@@ -533,7 +533,7 @@ router.post('/:id/proposal', protect, admin, async (req, res) => {
       <body>
         <div class="proposal-container">
           <div class="proposal-header">
-            <h1>ANAX INVENTIONS</h1>
+            <h1>Agency Bridge</h1>
             <p>Transforming Ideas into Digital Reality</p>
             <div class="proposal-badge">OFFICIAL PROPOSAL</div>
           </div>
@@ -541,7 +541,7 @@ router.post('/:id/proposal', protect, admin, async (req, res) => {
           <div class="proposal-body">
             <div class="greeting">
               <h2>Dear ${client.fullName},</h2>
-              <p>Thank you for choosing Anax Inventions. We are excited to present this proposal for your project.</p>
+              <p>Thank you for choosing Agency Bridge. We are excited to present this proposal for your project.</p>
             </div>
             
             <div class="proposal-card">
@@ -605,9 +605,9 @@ router.post('/:id/proposal', protect, admin, async (req, res) => {
           </div>
           
           <div class="proposal-footer">
-            <p>Anax Inventions — UK Registered Company</p>
+            <p>Agency Bridge — UK Registered Company</p>
             <p>Email: anaxinventions@gmail.com | Phone: +92 311 6735509</p>
-            <p>© ${new Date().getFullYear()} Anax Inventions. All rights reserved.</p>
+            <p>© ${new Date().getFullYear()} Agency Bridge. All rights reserved.</p>
           </div>
         </div>
       </body>
@@ -616,7 +616,7 @@ router.post('/:id/proposal', protect, admin, async (req, res) => {
     
     await sendEmail({
       to: client.email,
-      subject: `📄 Official Proposal: ${projectName || requirement.commonData?.projectName} | Anax Inventions`,
+      subject: `📄 Official Proposal: ${projectName || requirement.commonData?.projectName} | Agency Bridge`,
       html: emailHtml
     });
     
@@ -861,7 +861,7 @@ router.put('/proposals/:proposalId/admin-sign', protect, admin, async (req, res)
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Proposal Counter-Signed - Anax Inventions</title>
+            <title>Proposal Counter-Signed - Agency Bridge</title>
             <style>
               body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; padding: 30px; }
               .container { max-width: 550px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
@@ -877,7 +877,7 @@ router.put('/proposals/:proposalId/admin-sign', protect, admin, async (req, res)
           <body>
             <div class="container">
               <div class="header">
-                <h2>ANAX INVENTIONS</h2>
+                <h2>Agency Bridge</h2>
                 <p style="color: rgba(255,255,255,0.7); margin: 5px 0 0;">Proposal Counter-Signed</p>
               </div>
               <div class="body">
@@ -899,7 +899,7 @@ router.put('/proposals/:proposalId/admin-sign', protect, admin, async (req, res)
                 </div>
               </div>
               <div class="footer">
-                <p>Anax Inventions — Transforming Ideas into Digital Reality</p>
+                <p>Agency Bridge — Transforming Ideas into Digital Reality</p>
               </div>
             </div>
           </body>

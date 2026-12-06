@@ -50,7 +50,7 @@ const AdminDashboard = () => {
     <div className="admin-dashboard">
       <div className="admin-page-header">
         <h1>Dashboard</h1>
-        <p>Welcome to Anax Inventions Admin Panel</p>
+        <p>Welcome to Agency Bridge Admin Panel</p>
       </div>
 
       <div className="admin-stats-grid">

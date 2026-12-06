@@ -1,5 +1,5 @@
 /* ============================================
-   ANAX INVENTIONS - REQUIREMENTS MANAGER
+   Agency Bridge - REQUIREMENTS MANAGER
    Professional Sharp Design System
    Colors: #1d2e2a | #cc7722 | #f8fafc
    ============================================ */
@@ -39,7 +39,7 @@
   background: #a8641b;
 }
 
-/* ===== ANAX INVENTIONS LOADING SPINNER ===== */
+/* ===== Agency Bridge LOADING SPINNER ===== */
 .anax-loading-container {
   display: flex;
   flex-direction: column;

@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const companyInfoSchema = new mongoose.Schema({
-  name: { type: String, default: 'Anax Inventions' },
+  name: { type: String, default: 'Agency Bridge' },
   tagline: { type: String, default: 'UK Registered Digital Agency' },
   description: { type: String, default: '' },
   email: { type: String, default: 'anas@anaxinventions.com' },

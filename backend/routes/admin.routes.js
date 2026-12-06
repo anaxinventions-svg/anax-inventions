@@ -86,7 +86,7 @@ router.post('/clients', protect, admin, async (req, res) => {
       const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
       await sendEmail({
         to: email,
-        subject: 'Welcome to Anax Inventions Client Portal!',
+        subject: 'Welcome to Agency Bridge Client Portal!',
         html: `
           <div style="font-family: Arial; max-width: 500px; margin: 0 auto;">
             <h2 style="color: #1d2e2a;">Welcome ${fullName}!</h2>

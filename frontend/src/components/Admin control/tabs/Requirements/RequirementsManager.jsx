@@ -667,7 +667,7 @@ const RequirementsManager = memo(({ onUpdate, onOpenProposalsTab }) => {
     );
   }, [selectedReq, proposalDraft, updateStatus, onOpenProposalsTab]);
 
-  // Anax Inventions Loading Spinner Component
+  // Agency Bridge Loading Spinner Component
   const AnaxLoadingSpinner = () => (
     <div className="anax-loading-container">
       <div className="anax-spinner">
@@ -676,7 +676,7 @@ const RequirementsManager = memo(({ onUpdate, onOpenProposalsTab }) => {
         <div className="anax-spinner-ring"></div>
         <div className="anax-spinner-center">AI</div>
       </div>
-      <div className="anax-loading-text">Anax Inventions</div>
+      <div className="anax-loading-text">Agency Bridge</div>
       <div className="anax-loading-subtext">Loading requirements...</div>
     </div>
   );

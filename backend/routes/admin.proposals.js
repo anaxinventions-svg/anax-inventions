@@ -260,12 +260,12 @@ async function sendProposalEmail(proposal, client) {
   const emailHtml = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
       <div style="background: linear-gradient(135deg, #1d2e2a 0%, #2a463f 100%); padding: 30px; text-align: center;">
-        <h1 style="color: #cc7722; margin: 0;">ANAX INVENTIONS</h1>
+        <h1 style="color: #cc7722; margin: 0;">Agency Bridge</h1>
         <p style="color: #fff;">Official Proposal</p>
       </div>
       <div style="padding: 30px;">
         <h2>Dear ${proposal.clientName},</h2>
-        <p>Thank you for choosing Anax Inventions.</p>
+        <p>Thank you for choosing Agency Bridge.</p>
         <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
           <p><strong>Project:</strong> ${proposal.projectName}</p>
           <p><strong>Budget:</strong> ₨ ${proposal.budget.toLocaleString()}</p>
@@ -277,14 +277,14 @@ async function sendProposalEmail(proposal, client) {
         </a>
       </div>
       <div style="background: #f8f9fa; padding: 15px; text-align: center; font-size: 12px; color: #999;">
-        <p>Anax Inventions — Transforming Ideas into Digital Reality</p>
+        <p>Agency Bridge — Transforming Ideas into Digital Reality</p>
       </div>
     </div>
   `;
 
   await sendEmail({
     to: proposal.clientEmail,
-    subject: `Official Proposal: ${proposal.projectName} | Anax Inventions`,
+    subject: `Official Proposal: ${proposal.projectName} | Agency Bridge`,
     html: emailHtml
   });
 }

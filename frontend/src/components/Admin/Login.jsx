@@ -32,7 +32,7 @@ const Login = () => {
     <div className="admin-login-page">
       <div className="admin-login-box">
         <div className="admin-login-logo">
-          <h1>ANAX INVENTIONS</h1>
+          <h1>Agency Bridge</h1>
           <p>Admin Panel</p>
         </div>
 

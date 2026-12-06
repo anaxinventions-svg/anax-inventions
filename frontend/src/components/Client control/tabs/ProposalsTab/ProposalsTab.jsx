@@ -303,14 +303,14 @@ const ProposalsTab = ({ user, onUpdate }) => {
             <div className="about-image-wrapper">
               <img 
                 src={imageUrl}
-                alt="About Anax Inventions" 
+                alt="About Agency Bridge" 
                 className="about-image"
                 onError={(e) => { e.target.style.display = 'none'; }}
               />
             </div>
           )}
           <div className="about-text">
-            <p>{selectedProposal.aboutUs || 'Anax Inventions is a leading digital solutions provider...'}</p>
+            <p>{selectedProposal.aboutUs || 'Agency Bridge is a leading digital solutions provider...'}</p>
           </div>
         </div>
       </div>
@@ -329,7 +329,7 @@ const ProposalsTab = ({ user, onUpdate }) => {
     <div className="proposals-tab">
       <div className="pt-header">
         <h2>My Proposals</h2>
-        <p>View and manage professional proposals from Anax Inventions</p>
+        <p>View and manage professional proposals from Agency Bridge</p>
       </div>
 
       {proposals.length === 0 ? (
@@ -386,8 +386,8 @@ const ProposalsTab = ({ user, onUpdate }) => {
                 {/* Letterhead */}
                 <div className="doc-letterhead">
                   <div className="letterhead-left">
-                    <div className="logo-circle"><img src="/anax-logo.png" alt="Anax Inventions" className="logo-image-circle" /></div>
-                    <div className="logo-text"><h1>ANAX INVENTIONS</h1><p>Transforming Ideas into Digital Reality</p></div>
+                    <div className="logo-circle"><img src="/anax-logo.png" alt="Agency Bridge" className="logo-image-circle" /></div>
+                    <div className="logo-text"><h1>Agency Bridge</h1><p>Transforming Ideas into Digital Reality</p></div>
                   </div>
                   <div className="letterhead-right">
                     <div className="proposal-badge">OFFICIAL PROPOSAL</div>
@@ -536,7 +536,7 @@ const ProposalsTab = ({ user, onUpdate }) => {
 
                 {/* Footer */}
                 <div className="doc-footer"><div className="footer-content">
-                  <p>Anax Inventions — Transforming Ideas into Digital Reality</p>
+                  <p>Agency Bridge — Transforming Ideas into Digital Reality</p>
                   <p>Email: anaxinventions@gmail.com | Phone: +92 311 6735509</p>
                   <p className="footer-note">This proposal is valid for 30 days from the date of issue.</p>
                 </div></div>

@@ -65,7 +65,7 @@ const Footer = () => {
           
           <div className="footer-col-brand">
             <div className="footer-logo">
-              <img src="/anax-logo.png" alt={footerData?.copyright || 'Anax Inventions'} />
+              <img src="/anax-logo.png" alt={footerData?.copyright || 'Agency Bridge'} />
             </div>
             <p className="footer-desc">{footerData?.description || 'Transforming ideas into digital reality.'}</p>
             
@@ -130,7 +130,7 @@ const Footer = () => {
 
       <div className="footer-bottom">
         <div className="footer-bottom-container">
-          <p>© {currentYear} <span>{footerData?.copyright || 'Anax Inventions'}</span>. All rights reserved.</p>
+          <p>© {currentYear} <span>{footerData?.copyright || 'Agency Bridge'}</span>. All rights reserved.</p>
           <div className="footer-bottom-links">
             {bottomLinks.map((link, i) => (
               <span key={i}>

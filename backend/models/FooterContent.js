@@ -28,7 +28,7 @@ const footerContentSchema = new mongoose.Schema({
   }],
   
   // Bottom
-  copyright: { type: String, default: 'Anax Inventions' },
+  copyright: { type: String, default: 'Agency Bridge' },
   bottomLinks: [{
     name: { type: String },
     path: { type: String },

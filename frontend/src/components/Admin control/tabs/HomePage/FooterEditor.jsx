@@ -91,7 +91,7 @@ const FooterEditor = () => {
           </div>
           <div className="fe-field">
             <label>Copyright Text</label>
-            <input value={copyright} onChange={e => setCopyright(e.target.value)} placeholder="Anax Inventions" />
+            <input value={copyright} onChange={e => setCopyright(e.target.value)} placeholder="Agency Bridge" />
           </div>
         </div>
       </div>

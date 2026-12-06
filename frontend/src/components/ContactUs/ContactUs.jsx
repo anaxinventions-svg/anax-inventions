@@ -151,14 +151,14 @@ const ContactUs = () => {
       title: 'WhatsApp',
       details: [content?.whatsappNumber || '03116735509'],
       subtitle: content?.whatsappSubtitle || 'Fast Response • Mon-Sat, 9AM-8PM',
-      link: `https://wa.me/${(content?.whatsappNumber || '03116735509').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(content?.whatsappText || 'Hello Anax Inventions!')}`,
+      link: `https://wa.me/${(content?.whatsappNumber || '03116735509').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(content?.whatsappText || 'Hello Agency Bridge!')}`,
     },
     {
       icon: <FaEnvelope />,
       title: 'Email Us',
       details: [content?.emailPrimary || 'anaxinventions@gmail.com', content?.emailSecondary || 'support@anaxinventions.com'],
       subtitle: content?.emailSubtitle || 'Response within 24 hours',
-      link: `mailto:${content?.emailPrimary || 'anaxinventions@gmail.com'}?subject=${encodeURIComponent('Project Inquiry - Anax Inventions')}`,
+      link: `mailto:${content?.emailPrimary || 'anaxinventions@gmail.com'}?subject=${encodeURIComponent('Project Inquiry - Agency Bridge')}`,
     },
     {
       icon: <FaMapMarkerAlt />,

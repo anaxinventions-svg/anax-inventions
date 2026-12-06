@@ -12,7 +12,7 @@ const SettingsPanel = () => {
   
   const [profile, setProfile] = useState({ fullName: '', email: '', avatar: '' });
   const [password, setPassword] = useState({ current: '', newPass: '', confirm: '' });
-  const [siteConfig, setSiteConfig] = useState({ siteName: 'ANAX INVENTIONS', adminEmail: '' });
+  const [siteConfig, setSiteConfig] = useState({ siteName: 'Agency Bridge', adminEmail: '' });
   const [avatarFile, setAvatarFile] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState('');
 

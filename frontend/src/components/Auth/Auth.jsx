@@ -350,7 +350,7 @@ const Auth = ({ isOpen, onClose, adminMode = false }) => {
               <p>
                 {adminMode 
                   ? 'Login to manage clients, projects, and content.' 
-                  : 'Login with credentials provided by Anax Inventions team.'}
+                  : 'Login with credentials provided by Agency Bridge team.'}
               </p>
               {!adminMode && (
                 <p style={{ fontSize: '10px', marginTop: '10px', opacity: 0.7 }}>

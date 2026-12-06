@@ -1,120 +1,105 @@
+
 const nodemailer = require('nodemailer');
 
-const sendEmail = async ({ to, subject, html }) => {
-  // Try multiple methods
-  let emailSent = false;
-  let lastError = null;
+const sendEmail = async ({ to, subject, html, text }) => {
+  // Brevo is the ONLY email provider.
+  const {
+    BREVO_SMTP_USER,
+    BREVO_SMTP_KEY,
+    BREVO_FROM_EMAIL,
+    NODE_ENV,
+  } = process.env;
 
-  // METHOD 1: Try Gmail with App Password (spaces handled)
-  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-    try {
-      // Remove spaces from app password if any
-      const emailPass = process.env.EMAIL_PASS.replace(/\s/g, '');
-      
-      console.log(`📧 Attempting to send email via Gmail to: ${to}`);
-      
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: emailPass,
-        },
-        tls: {
-          rejectUnauthorized: false,
-        },
-        connectionTimeout: 30000,
-        greetingTimeout: 30000,
-      });
+  // Check required configuration before attempting to send.
+  const missingVariables = [];
 
-      // Verify connection first
-      await transporter.verify();
-      console.log('✅ Gmail connection verified');
+  if (!BREVO_SMTP_USER) missingVariables.push('BREVO_SMTP_USER');
+  if (!BREVO_SMTP_KEY) missingVariables.push('BREVO_SMTP_KEY');
+  if (!BREVO_FROM_EMAIL) missingVariables.push('BREVO_FROM_EMAIL');
 
-      const info = await transporter.sendMail({
-        from: `"ANAX INVENTIONS" <${process.env.EMAIL_USER}>`,
-        to,
-        subject,
-        html,
-      });
-      
-      console.log(`✅ Email sent successfully to ${to}`);
-      console.log(`📧 Message ID: ${info.messageId}`);
-      emailSent = true;
-      return { success: true, messageId: info.messageId };
-      
-    } catch (error) {
-      console.error(`❌ Gmail error: ${error.message}`);
-      lastError = error;
-      
-      if (error.code === 'EAUTH') {
-        console.log('\n🔐 Gmail Authentication Failed!');
-        console.log('Solution: Generate a new App Password');
-        console.log('1. Go to: https://myaccount.google.com/apppasswords');
-        console.log('2. Select "Mail" and "Other"');
-        console.log('3. Generate 16-digit code');
-        console.log('4. Update EMAIL_PASS in .env file\n');
-      }
-    }
+  if (missingVariables.length > 0) {
+    console.error(
+      `Email configuration missing: ${missingVariables.join(', ')}`
+    );
+
+    return {
+      success: false,
+      error: 'Email service is not configured. Please try again later.',
+    };
   }
 
-  // METHOD 2: Try Outlook (if Gmail fails)
-  if (!emailSent && process.env.OUTLOOK_USER && process.env.OUTLOOK_PASS) {
-    try {
-      console.log(`📧 Attempting via Outlook to: ${to}`);
-      
-      const transporter = nodemailer.createTransport({
-        service: 'outlook',
-        auth: {
-          user: process.env.OUTLOOK_USER,
-          pass: process.env.OUTLOOK_PASS,
-        },
-        tls: {
-          rejectUnauthorized: false,
-        },
-      });
-      
-      await transporter.verify();
-      
-      const info = await transporter.sendMail({
-        from: `"ANAX INVENTIONS" <${process.env.OUTLOOK_USER}>`,
-        to,
-        subject,
-        html,
-      });
-      
-      console.log(`✅ Email sent via Outlook to ${to}`);
-      emailSent = true;
-      return { success: true, messageId: info.messageId };
-      
-    } catch (error) {
-      console.error(`❌ Outlook error: ${error.message}`);
-      lastError = error;
-    }
+  // Validate required email fields.
+  if (
+    typeof to !== 'string' ||
+    !to.trim() ||
+    typeof subject !== 'string' ||
+    !subject.trim() ||
+    (!html && !text)
+  ) {
+    console.error('Email sending failed: recipient, subject or body is missing.');
+
+    return {
+      success: false,
+      error: 'Invalid email details.',
+    };
   }
 
-  // METHOD 3: DEVELOPMENT MODE - Log to console (for testing)
-  if (!emailSent && process.env.NODE_ENV === 'development') {
-    console.log('\n📧 ===== EMAIL CONTENT (Development Mode) =====');
-    console.log(`To: ${to}`);
-    console.log(`Subject: ${subject}`);
-    
-    // Extract OTP from HTML if present
-    const otpMatch = html.match(/\d{6}/);
-    if (otpMatch) {
-      console.log(`🔑 OTP CODE: ${otpMatch[0]}`);
-      console.log(`⚠️ USE THIS OTP TO VERIFY (Check your email in production)`);
-    }
-    
-    console.log(`HTML Preview: ${html.substring(0, 300)}...`);
-    console.log('=============================================\n');
-    
-    // Still return success so OTP verification works
-    return { success: true, devMode: true, otp: otpMatch ? otpMatch[0] : null };
-  }
+  let transporter;
 
-  // If all methods fail
-  console.error(`❌ All email methods failed. Last error: ${lastError?.message}`);
-  return { success: false, error: lastError?.message };
+  try {
+    transporter = nodemailer.createTransport({
+      host: 'smtp-relay.brevo.com',
+      port: 587,
+      secure: false,
+      auth: {
+        user: BREVO_SMTP_USER,
+        pass: BREVO_SMTP_KEY,
+      },
+      connectionTimeout: 20000,
+      greetingTimeout: 20000,
+      socketTimeout: 30000,
+    });
+
+    console.log(`Attempting to send email through Brevo to: ${to}`);
+
+    const info = await transporter.sendMail({
+      from: {
+        name: 'Agency Bridge',
+        address: BREVO_FROM_EMAIL,
+      },
+      to: to.trim(),
+      subject,
+      ...(html ? { html } : {}),
+      ...(text ? { text } : {}),
+    });
+
+    console.log(`Brevo accepted email. Message ID: ${info.messageId}`);
+
+    return {
+      success: true,
+      messageId: info.messageId,
+    };
+  } catch (error) {
+    // Log the technical error for debugging, but never log credentials.
+    console.error('Brevo email sending failed:', {
+      code: error.code || 'UNKNOWN',
+      responseCode: error.responseCode || null,
+      command: error.command || null,
+      message: error.message,
+    });
+
+    return {
+      success: false,
+      error:
+        NODE_ENV === 'development'
+          ? error.message
+          : 'Email could not be sent. Please try again later.',
+    };
+  } finally {
+    if (transporter) {
+      transporter.close();
+    }
+  }
 };
 
 module.exports = sendEmail;

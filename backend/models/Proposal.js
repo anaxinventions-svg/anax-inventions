@@ -200,7 +200,7 @@ const proposalSchema = new mongoose.Schema({
   // ✅ PROFESSIONAL PROPOSAL FIELDS
   aboutUs: {
     type: String,
-    default: 'Anax Inventions is a leading digital solutions provider, specializing in custom web development, mobile apps, e-commerce solutions, and digital marketing.'
+    default: 'Agency Bridge is a leading digital solutions provider, specializing in custom web development, mobile apps, e-commerce solutions, and digital marketing.'
   },
   aboutImage: {
     type: String,
@@ -234,7 +234,7 @@ const proposalSchema = new mongoose.Schema({
   },
   thankYouMessage: {
     type: String,
-    default: 'Thank you for choosing Anax Inventions. We look forward to building a successful partnership and delivering exceptional results for your project.'
+    default: 'Thank you for choosing Agency Bridge. We look forward to building a successful partnership and delivering exceptional results for your project.'
   },
   companyLogo: {
     type: String,

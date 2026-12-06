@@ -15,7 +15,7 @@ const contactContentSchema = new mongoose.Schema({
   
   // Contact Cards
   whatsappNumber: { type: String, default: '03116735509' },
-  whatsappText: { type: String, default: 'Hello Anax Inventions! I want to discuss a project.' },
+  whatsappText: { type: String, default: 'Hello Agency Bridge! I want to discuss a project.' },
   whatsappSubtitle: { type: String, default: 'Fast Response • Mon-Sat, 9AM-8PM' },
   
   emailPrimary: { type: String, default: 'info@anaxinventions.com' },

@@ -190,8 +190,8 @@ const Navbar = ({ onOpenLogin }) => {
         <div className="nav-container">
           <div className="nav-logo">
             <Link to="/" className="logo-link" onClick={() => setOpenDropdown(null)}>
-              <img src={logo} alt="Anax Inventions" />
-              <span className="logo-text">ANAX INVENTIONS</span>
+              <img src={logo} alt="Agency Bridge" />
+              <span className="logo-text">Agency Bridge</span>
             </Link>
           </div>
 

@@ -52,7 +52,7 @@ const ProposalDocument = ({ data }) => {
   return React.createElement(Document, null,
     React.createElement(Page, { size: 'A4', style: styles.page },
       React.createElement(View, { style: styles.header },
-        React.createElement(Text, { style: styles.logo }, 'ANAX INVENTIONS'),
+        React.createElement(Text, { style: styles.logo }, 'Agency Bridge'),
         React.createElement(Text, { style: styles.tagline }, 'Transforming Ideas into Digital Reality'),
         React.createElement(Text, { style: styles.badge }, 'OFFICIAL PROPOSAL')
       ),
@@ -103,14 +103,14 @@ const ProposalDocument = ({ data }) => {
         React.createElement(Text, { style: styles.scopeText }, '• 14 days free technical support after delivery.')
       ),
       React.createElement(View, { style: styles.signatureSection },
-        React.createElement(View, { style: styles.signatureBox }, React.createElement(View, { style: styles.signatureLine }), React.createElement(Text, { style: styles.signatureText }, 'For Anax Inventions')),
+        React.createElement(View, { style: styles.signatureBox }, React.createElement(View, { style: styles.signatureLine }), React.createElement(Text, { style: styles.signatureText }, 'For Agency Bridge')),
         React.createElement(View, { style: styles.signatureBox }, React.createElement(View, { style: styles.signatureLine }), React.createElement(Text, { style: styles.signatureText }, 'For Client'))
       ),
       data.notes ? React.createElement(Text, { style: styles.scopeText }, React.createElement(Text, { style: { fontWeight: 'bold' } }, 'Additional Notes: '), data.notes) : null,
       React.createElement(View, { style: styles.footer },
-        React.createElement(Text, null, 'Anax Inventions — UK Registered Company'),
+        React.createElement(Text, null, 'Agency Bridge — UK Registered Company'),
         React.createElement(Text, null, 'Email: anaxinventions@gmail.com | Phone: +92 311 6735509'),
-        React.createElement(Text, null, `© ${new Date().getFullYear()} Anax Inventions. All rights reserved.`)
+        React.createElement(Text, null, `© ${new Date().getFullYear()} Agency Bridge. All rights reserved.`)
       )
     )
   );
